@@ -1,7 +1,7 @@
 # cardputer-adv-diviner
 
 A Daedric / Lain-core skinned companion firmware for the **M5Stack Cardputer ADV**,
-standalone or booted by the [Launcher](https://github.com/bmorcelli/Launcher). Twenty "rites"
+standalone or booted by the [Launcher](https://github.com/bmorcelli/Launcher). Nineteen "rites"
 across four domains — **sound**, **sight**, **the wired**, and **wards** — in one
 blood-and-ember aesthetic, with a hand-rasterised Daedric glyph font.
 
@@ -39,6 +39,7 @@ blood-and-ember aesthetic, with a hand-rasterised Daedric glyph font.
   heard as whispering familiars.
 - **drone** — the bell is an FM strike now (lower, and capped at E5), with six
   styles on `p`: temple, tubular, bowl, kalimba, gong, ice.
+- **visions** — WIRED folded in: nine visions in one rite, all of them playable now, and a few secrets.
 - Fixes: Wi-Fi scanners no longer stall while an old network is being rejoined;
   rites free their memory on exit; menu letter keys no longer open rites.
   The app is now about 1.66 MB — see [Installing](#installing-on-the-cardputer).
@@ -72,8 +73,20 @@ blood-and-ember aesthetic, with a hand-rasterised Daedric glyph font.
 ### ◈ sight
 | | | |
 |---|---|---|
-| ![wired](docs/previews/wired-navi.png) | ![visions](docs/previews/vis-plasma.png) | ![oracle](docs/previews/oracle.png) |
-| **wired** — ASCII 3D: torus, navi sphere, wireframe solids, tunnel | **visions** — plasma, Oblivion gate, ash-fire, Daedric glyph-rain, heptagram kaleidoscope | **oracle** — cast three runes with bell chimes |
+| ![torus](docs/previews/vis-torus.png) | ![navi](docs/previews/vis-navi.png) | ![tunnel](docs/previews/vis-tunnel.png) |
+| ![gate](docs/previews/vis-gate.png) | ![ashfire](docs/previews/vis-fire.png) | ![kaleido](docs/previews/vis-kaleido.png) |
+
+**visions** — nine playable visions in one rite. ASCII 3D: *torus* (spin it by hand),
+*navi* (type your own words onto the globe), *solids*, *tunnel* (steer it). Pixel fields:
+*plasma* (stir it), *gate* (look around, send a pulse), *ashfire* (typed letters burn),
+Daedric glyph *rain* (typed letters fall), *kaleido* (5–9 fold). `tab` or `1`–`9`
+chooses, arrows play, enter acts. Some of them look back, if you know how to ask —
+or if you simply keep watching.
+
+| | | |
+|---|---|---|
+| ![oracle](docs/previews/oracle.png) | | |
+| **oracle** — cast three runes with bell chimes | | |
 
 ### ◈ the wired
 | | | |
