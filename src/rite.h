@@ -18,6 +18,7 @@ extern const Rite RITE_DRONE;
 extern const Rite RITE_SEQ;
 extern const Rite RITE_BEAT;
 extern const Rite RITE_CANON;
+extern const Rite RITE_RAUM;
 extern const Rite RITE_SPECTRA;
 extern const Rite RITE_GLYPHSONG;
 extern const Rite RITE_COVEN;

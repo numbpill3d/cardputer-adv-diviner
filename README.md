@@ -1,7 +1,7 @@
 # cardputer-adv-diviner
 
 A Daedric / Lain-core skinned companion firmware for the **M5Stack Cardputer ADV**,
-standalone or booted by the [Launcher](https://github.com/bmorcelli/Launcher). Nineteen "rites"
+standalone or booted by the [Launcher](https://github.com/bmorcelli/Launcher). Twenty "rites"
 across four domains — **sound**, **sight**, **the wired**, and **wards** — in one
 blood-and-ember aesthetic, with a hand-rasterised Daedric glyph font.
 
@@ -34,6 +34,9 @@ blood-and-ember aesthetic, with a hand-rasterised Daedric glyph font.
   *chant* and *choir* hold it over a drone, and **sing** is a tiny UTAU: words are
   split into syllables, each held on a note with real onsets, diphthongs and codas.
 - **canon** — tape loops drifting out of phase, after Eno and Reich.
+- **raum** — a dub chamber: throw stabs, plucks, rims and drops into a long tape echo
+  with a filter and saturation in the loop and a spring tank in front. Turn the
+  linger past the top and it holds itself forever.
 - **spectra** — the Wi-Fi networks (or BLE devices) around you become a choir.
 - **coven** — Cardputers share one drone over ESP-NOW; DYAD dongles nearby are
   heard as whispering familiars.
@@ -55,8 +58,8 @@ blood-and-ember aesthetic, with a hand-rasterised Daedric glyph font.
 | **drone** — generative drone box: 5 drifting voices, resonant LP, wind, FM bells, dark delay; **6 styles on `p`** (temple, tubular, bowl, kalimba, gong, ice) | **seq** — groovebox: kick/snare/hat/acid, euclid fills, **4 pattern banks + song mode + save/load** | **beat** — bytebeat livecoder: type a C expression in `t`, hear it instantly |
 | ![canon](docs/previews/canon.png) | ![spectra](docs/previews/spectra.png) | ![coven](docs/previews/coven.png) |
 | **canon** — one phrase on four tape-loop reels of slightly different lengths, drifting out of phase into endless counterpoint; write your own phrase on the piano row | **spectra** — the air sings: every nearby Wi-Fi AP or BLE device becomes a choir voice (address → note, signal → loudness); arrivals bloom, departures sigh; a waterfall of the air | **coven** — an ESP-NOW circle: every Cardputer running it holds a note of one shared drone, the eldest keeps root and mode, a pulse rings round the seats; DYAD dongles' lines are whispered aloud as familiars |
-| ![glyphsong](docs/previews/glyphsong-speak.png) | ![glyphsong sing](docs/previews/glyphsong.png) | |
-| **glyphsong** — type a line and it is sung back in a formant voice: *speak* (animalese — a e i o u as themselves, consonants sing their letter-name vowel), *chant*, *choir*; runes wake into latin as they are voiced, a vowel chart traces the mouth | **glyphsong · sing** — a tiny UTAU: syllables (maximal onset), diphthongs and codas held on notes; the melody writes itself, or `word5` sets a note and `word_` holds; piano roll | |
+| ![glyphsong](docs/previews/glyphsong-speak.png) | ![glyphsong sing](docs/previews/glyphsong.png) | ![raum](docs/previews/raum.png) |
+| **glyphsong** — type a line and it is sung back in a formant voice: *speak* (animalese — a e i o u as themselves, consonants sing their letter-name vowel), *chant*, *choir*; runes wake into latin as they are voiced, a vowel chart traces the mouth | **glyphsong · sing** — a tiny UTAU: syllables (maximal onset), diphthongs and codas held on notes; the melody writes itself, or `word5` sets a note and `word_` holds; piano roll | **raum** — a dub chamber: every key throws a sound into a tape echo with a filter and saturation in the loop and a spring tank in front; echoes recede down the room; past the top the linger is *forever* and the tape keeps itself; a siren and tape warp |
 
 <details><summary><b>keys for the new rites</b></summary>
 
@@ -66,6 +69,7 @@ blood-and-ember aesthetic, with a hand-rasterised Daedric glyph font.
 | canon | `a`–`k` write a note (pause 2.5 s to start a new phrase) · `0` rest · bksp erase · `r` new phrase · `1`–`4` mode · `z`/`x` octave · `;`/`.` tempo · `,`/`/` spread · enter realign · space hold |
 | spectra | `w` Wi-Fi · `b` BLE · `1`–`4` mode · `z`/`x` octave · `;`/`.` select voice · `,`/`/` air · space hold |
 | glyphsong | type the line · enter sing · bksp erase · tab style (speak/chant/choir/sing) · `Fn`+`;`/`.` pitch · `Fn`+`,`/`/` pace · in *sing*: `word3` = note 3 (1 = root, 8 = octave), `word_` = hold a beat longer |
+| raum | `a`–`k` throw a note · `1`–`4` voice (stab/pluck/rim/drop) · `z`/`x` octave · `;`/`.` linger (top = forever) · `,`/`/` tone · tab echo time · enter kick the spring · space siren · `r` warp the tape · bksp cut the echo |
 | coven | `a`–`k` your note · `1`–`4` mode (eldest only) · `z`/`x` octave · space call the circle · `m` hush familiars |
 
 </details>

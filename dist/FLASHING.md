@@ -19,7 +19,7 @@ Using esptool (install with `pip install esptool`):
 - Back up first if you care about what's on the device:
   `esptool --chip esp32s3 --port /dev/ttyACM0 read-flash 0 0x800000 backup.bin`
 
-## App-only image — `daedric-grimoire.bin` (about 1.66 MB)
+## App-only image — `daedric-grimoire.bin` (about 1.68 MB)
 Just the application, for updating a device that already runs the grimoire.
 
 **Standalone install** (the full image above, or any stock 8 MB layout with

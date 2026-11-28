@@ -1,2 +1,2 @@
-9e89edaa1cd1691dc0865b2bef8e022666516862c1707ac306837eeeae31a39f  daedric-grimoire-cardputer-adv.bin
-21a44adeedba42a5921434091ad19880390143fd3fc4e5f37f9052ae42205f10  daedric-grimoire.bin
+b443ff633bfaf9cedd26e0be511329c210dbd24580dbe9554bcd6aaef54ee6cb  daedric-grimoire.bin
+d9d2dea72b638e7a38ef9c974aa7da6295bece7b7e453300ad4ae5784eff2f6f  daedric-grimoire-cardputer-adv.bin
