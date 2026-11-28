@@ -28,6 +28,10 @@ blood-and-ember aesthetic, with a hand-rasterised Daedric glyph font.
   <img src="docs/previews/glyphsong-sing.gif" width="47%" alt="glyphsong sing mode: syllables held on a piano roll">
   <img src="docs/previews/canon.gif" width="47%" alt="canon: four tape-loop reels drifting out of phase">
 </p>
+<p align="center">
+  <img src="docs/previews/raum.gif" width="47%" alt="raum: sounds thrown into a dub echo receding down a room">
+  <img src="docs/previews/raum-siren.png" width="47%" alt="raum with the dub siren sweeping the room">
+</p>
 
 - **glyphsong** — type a line and it is sung back in a small formant voice. *Speak*
   is animalese (one chirped syllable per letter; a e i o u sound as themselves),
