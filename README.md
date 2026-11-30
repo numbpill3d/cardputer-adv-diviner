@@ -28,17 +28,25 @@ blood-and-ember aesthetic, with a hand-rasterised Daedric glyph font.
   <img src="docs/previews/glyphsong-sing.gif" width="47%" alt="glyphsong sing mode: syllables held on a piano roll">
   <img src="docs/previews/canon.gif" width="47%" alt="canon: four tape-loop reels drifting out of phase">
 </p>
+<p align="center">
+  <img src="docs/previews/raum.gif" width="47%" alt="raum: sounds thrown into a dub echo receding down a room">
+  <img src="docs/previews/raum-siren.png" width="47%" alt="raum with the dub siren sweeping the room">
+</p>
 
 - **glyphsong** — type a line and it is sung back in a small formant voice. *Speak*
   is animalese (one chirped syllable per letter; a e i o u sound as themselves),
   *chant* and *choir* hold it over a drone, and **sing** is a tiny UTAU: words are
   split into syllables, each held on a note with real onsets, diphthongs and codas.
 - **canon** — tape loops drifting out of phase, after Eno and Reich.
+- **raum** — a dub chamber: throw stabs, plucks, rims and drops into a long tape echo
+  with a filter and saturation in the loop and a spring tank in front. Turn the
+  linger past the top and it holds itself forever.
 - **spectra** — the Wi-Fi networks (or BLE devices) around you become a choir.
 - **coven** — Cardputers share one drone over ESP-NOW; DYAD dongles nearby are
   heard as whispering familiars.
 - **drone** — the bell is an FM strike now (lower, and capped at E5), with six
   styles on `p`: temple, tubular, bowl, kalimba, gong, ice.
+- **visions** — WIRED folded in: nine visions in one rite, all of them playable now, and a few secrets.
 - Fixes: Wi-Fi scanners no longer stall while an old network is being rejoined;
   rites free their memory on exit; menu letter keys no longer open rites.
   The app is now about 1.66 MB — see [Installing](#installing-on-the-cardputer).
@@ -54,8 +62,8 @@ blood-and-ember aesthetic, with a hand-rasterised Daedric glyph font.
 | **drone** — generative drone box: 5 drifting voices, resonant LP, wind, FM bells, dark delay; **6 styles on `p`** (temple, tubular, bowl, kalimba, gong, ice) | **seq** — groovebox: kick/snare/hat/acid, euclid fills, **4 pattern banks + song mode + save/load** | **beat** — bytebeat livecoder: type a C expression in `t`, hear it instantly |
 | ![canon](docs/previews/canon.png) | ![spectra](docs/previews/spectra.png) | ![coven](docs/previews/coven.png) |
 | **canon** — one phrase on four tape-loop reels of slightly different lengths, drifting out of phase into endless counterpoint; write your own phrase on the piano row | **spectra** — the air sings: every nearby Wi-Fi AP or BLE device becomes a choir voice (address → note, signal → loudness); arrivals bloom, departures sigh; a waterfall of the air | **coven** — an ESP-NOW circle: every Cardputer running it holds a note of one shared drone, the eldest keeps root and mode, a pulse rings round the seats; DYAD dongles' lines are whispered aloud as familiars |
-| ![glyphsong](docs/previews/glyphsong-speak.png) | ![glyphsong sing](docs/previews/glyphsong.png) | |
-| **glyphsong** — type a line and it is sung back in a formant voice: *speak* (animalese — a e i o u as themselves, consonants sing their letter-name vowel), *chant*, *choir*; runes wake into latin as they are voiced, a vowel chart traces the mouth | **glyphsong · sing** — a tiny UTAU: syllables (maximal onset), diphthongs and codas held on notes; the melody writes itself, or `word5` sets a note and `word_` holds; piano roll | |
+| ![glyphsong](docs/previews/glyphsong-speak.png) | ![glyphsong sing](docs/previews/glyphsong.png) | ![raum](docs/previews/raum.png) |
+| **glyphsong** — type a line and it is sung back in a formant voice: *speak* (animalese — a e i o u as themselves, consonants sing their letter-name vowel), *chant*, *choir*; runes wake into latin as they are voiced, a vowel chart traces the mouth | **glyphsong · sing** — a tiny UTAU: syllables (maximal onset), diphthongs and codas held on notes; the melody writes itself, or `word5` sets a note and `word_` holds; piano roll | **raum** — a dub chamber: every key throws a sound into a tape echo with a filter and saturation in the loop and a spring tank in front; echoes recede down the room; past the top the linger is *forever* and the tape keeps itself; a siren and tape warp |
 
 <details><summary><b>keys for the new rites</b></summary>
 
@@ -65,6 +73,7 @@ blood-and-ember aesthetic, with a hand-rasterised Daedric glyph font.
 | canon | `a`–`k` write a note (pause 2.5 s to start a new phrase) · `0` rest · bksp erase · `r` new phrase · `1`–`4` mode · `z`/`x` octave · `;`/`.` tempo · `,`/`/` spread · enter realign · space hold |
 | spectra | `w` Wi-Fi · `b` BLE · `1`–`4` mode · `z`/`x` octave · `;`/`.` select voice · `,`/`/` air · space hold |
 | glyphsong | type the line · enter sing · bksp erase · tab style (speak/chant/choir/sing) · `Fn`+`;`/`.` pitch · `Fn`+`,`/`/` pace · in *sing*: `word3` = note 3 (1 = root, 8 = octave), `word_` = hold a beat longer |
+| raum | `a`–`k` throw a note · `1`–`4` voice (stab/pluck/rim/drop) · `z`/`x` octave · `;`/`.` linger (top = forever) · `,`/`/` tone · tab echo time · enter kick the spring · space siren · `r` warp the tape · bksp cut the echo |
 | coven | `a`–`k` your note · `1`–`4` mode (eldest only) · `z`/`x` octave · space call the circle · `m` hush familiars |
 
 </details>
@@ -72,8 +81,20 @@ blood-and-ember aesthetic, with a hand-rasterised Daedric glyph font.
 ### ◈ sight
 | | | |
 |---|---|---|
-| ![wired](docs/previews/wired-navi.png) | ![visions](docs/previews/vis-plasma.png) | ![oracle](docs/previews/oracle.png) |
-| **wired** — ASCII 3D: torus, navi sphere, wireframe solids, tunnel | **visions** — plasma, Oblivion gate, ash-fire, Daedric glyph-rain, heptagram kaleidoscope | **oracle** — cast three runes with bell chimes |
+| ![torus](docs/previews/vis-torus.png) | ![navi](docs/previews/vis-navi.png) | ![tunnel](docs/previews/vis-tunnel.png) |
+| ![gate](docs/previews/vis-gate.png) | ![ashfire](docs/previews/vis-fire.png) | ![kaleido](docs/previews/vis-kaleido.png) |
+
+**visions** — nine playable visions in one rite. ASCII 3D: *torus* (spin it by hand),
+*navi* (type your own words onto the globe), *solids*, *tunnel* (steer it). Pixel fields:
+*plasma* (stir it), *gate* (look around, send a pulse), *ashfire* (typed letters burn),
+Daedric glyph *rain* (typed letters fall), *kaleido* (5–9 fold). `tab` or `1`–`9`
+chooses, arrows play, enter acts. Some of them look back, if you know how to ask —
+or if you simply keep watching.
+
+| | | |
+|---|---|---|
+| ![oracle](docs/previews/oracle.png) | | |
+| **oracle** — cast three runes with bell chimes | | |
 
 ### ◈ the wired
 | | | |
