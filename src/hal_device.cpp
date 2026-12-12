@@ -152,6 +152,12 @@ uint8_t volume() { return vol; }
 int batteryPercent() { return M5Cardputer.Power.getBatteryLevel(); }
 uint32_t heapFree() { return esp_get_free_heap_size(); }
 uint32_t heapLargest() { return heap_caps_get_largest_free_block(MALLOC_CAP_8BIT); }
+bool accel(float &x, float &y, float &z) {
+    if (!M5.Imu.isEnabled()) return false;
+    M5.Imu.update();
+    return M5.Imu.getAccel(&x, &y, &z);
+}
+
 void debugf(const char *fmt, ...) {
     char b[160];
     va_list ap;

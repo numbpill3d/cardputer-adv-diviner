@@ -322,6 +322,14 @@ void setAudio(AudioFn fn) {
 void setOverlayAudio(AudioFn fn) { overlayFn = fn; }
 uint32_t heapFree() { return 0; }
 uint32_t heapLargest() { return 0; }
+bool accel(float &x, float &y, float &z) {
+    float t = SDL_GetTicks() * 0.001f;
+    x = 0.55f * sinf(t * 0.41f);
+    y = 0.35f * sinf(t * 0.23f + 1.f);
+    z = 0.9f;
+    return true;
+}
+
 void debugf(const char *fmt, ...) {
     va_list ap;
     va_start(ap, fmt);

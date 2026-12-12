@@ -51,6 +51,27 @@ blood-and-ember aesthetic, with a hand-rasterised Daedric glyph font.
   rites free their memory on exit; menu letter keys no longer open rites.
   The app is now about 1.66 MB — see [Installing](#installing-on-the-cardputer).
 
+### SEQ, December 2026
+
+From [issue #5](https://github.com/numbpill3d/cardputer-adv-diviner/issues/5):
+
+- **sound page** (`p`) — tune, decay and punch for the kick; tune, decay and body tone
+  for the snare; tune, closed and open decay for the hat; waveform (saw/square),
+  cutoff, resonance, envelope amount, filter and amp decay for the acid. Saved with the song.
+- **acid on the top row** — `5`/`6` envelope, `7`/`8` decay, `9`/`0` cutoff, `-`/`=`
+  resonance, live while it plays. **`i` tilt**: roll the Cardputer to sweep the
+  cutoff and pitch it to push the resonance.
+- **`1`–`4` mute** kick, snare, hat and acid across every pattern; **`<`/`>`** shift the
+  current row one step, wrapping.
+- **No navigation click** in SEQ.
+- **MIDI clock in** — 24 ppqn clock with start/stop/continue, from an
+  [M5 Unit MIDI](https://docs.m5stack.com/en/unit/Unit_MIDI) on the Grove port (SEPARATE
+  mode, 31250 baud; pick G1 or G2 on the sound page) or as raw bytes over USB serial
+  with `tools/midi_clock.py` (`--bpm 128`, or `--bridge` to forward a DAW's clock
+  through `mido`). SEQ follows while clock arrives, shows `EXT` and the tempo, and
+  falls back to its own tempo half a second after the clock stops. Set *sync* to
+  *internal* to ignore it.
+
 ---
 
 ## Rites
@@ -59,7 +80,7 @@ blood-and-ember aesthetic, with a hand-rasterised Daedric glyph font.
 | | | |
 |---|---|---|
 | ![drone](docs/previews/drone.png) | ![seq](docs/previews/seq.png) | ![beat](docs/previews/beat.png) |
-| **drone** — generative drone box: 5 drifting voices, resonant LP, wind, FM bells, dark delay; **6 styles on `p`** (temple, tubular, bowl, kalimba, gong, ice) | **seq** — groovebox: kick/snare/hat/acid, euclid fills, **4 pattern banks + song mode + save/load** | **beat** — bytebeat livecoder: type a C expression in `t`, hear it instantly |
+| **drone** — generative drone box: 5 drifting voices, resonant LP, wind, FM bells, dark delay; **6 styles on `p`** (temple, tubular, bowl, kalimba, gong, ice) | **seq** — groovebox: kick/snare/hat/acid, euclid fills, **4 pattern banks + song mode + save/load**, a **sound page**, live mutes, row shift, tilt-bent acid and **MIDI clock in** | **beat** — bytebeat livecoder: type a C expression in `t`, hear it instantly |
 | ![canon](docs/previews/canon.png) | ![spectra](docs/previews/spectra.png) | ![coven](docs/previews/coven.png) |
 | **canon** — one phrase on four tape-loop reels of slightly different lengths, drifting out of phase into endless counterpoint; write your own phrase on the piano row | **spectra** — the air sings: every nearby Wi-Fi AP or BLE device becomes a choir voice (address → note, signal → loudness); arrivals bloom, departures sigh; a waterfall of the air | **coven** — an ESP-NOW circle: every Cardputer running it holds a note of one shared drone, the eldest keeps root and mode, a pulse rings round the seats; DYAD dongles' lines are whispered aloud as familiars |
 | ![glyphsong](docs/previews/glyphsong-speak.png) | ![glyphsong sing](docs/previews/glyphsong.png) | ![raum](docs/previews/raum.png) |
@@ -74,6 +95,7 @@ blood-and-ember aesthetic, with a hand-rasterised Daedric glyph font.
 | spectra | `w` Wi-Fi · `b` BLE · `1`–`4` mode · `z`/`x` octave · `;`/`.` select voice · `,`/`/` air · space hold |
 | glyphsong | type the line · enter sing · bksp erase · tab style (speak/chant/choir/sing) · `Fn`+`;`/`.` pitch · `Fn`+`,`/`/` pace · in *sing*: `word3` = note 3 (1 = root, 8 = octave), `word_` = hold a beat longer |
 | raum | `a`–`k` throw a note · `1`–`4` voice (stab/pluck/rim/drop) · `z`/`x` octave · `;`/`.` linger (top = forever) · `,`/`/` tone · tab echo time · enter kick the spring · space siren · `r` warp the tape · bksp cut the echo |
+| seq | arrows move · enter toggle · space play · `[`/`]` tempo · `'` swing · `a`–`k` acid note · `z`/`x` octave · `v` accent · `l` slide · `q` euclid · `r` roll bass · `m` mute row (pattern) · `c` clear · tab pattern · `y` copy · `g` song · **`<`/`>` shift row** · **`1`–`4` live mute** · **`5`/`6` env `7`/`8` decay `9`/`0` cutoff `-`/`=` reso** · **`i` tilt** · **`p` sound page** (`;`/`.` pick, `,`/`/` adjust, enter hear, bksp reset) |
 | coven | `a`–`k` your note · `1`–`4` mode (eldest only) · `z`/`x` octave · space call the circle · `m` hush familiars |
 
 </details>
