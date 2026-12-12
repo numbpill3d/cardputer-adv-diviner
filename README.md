@@ -22,6 +22,34 @@ blood-and-ember aesthetic, with a hand-rasterised Daedric glyph font.
 
 ---
 
+## New in December 2026 — SEQ grows up
+
+<p align="center">
+  <img src="docs/previews/seq.png" width="47%" alt="seq: the 16-step grid">
+  <img src="docs/previews/seq-sound.png" width="47%" alt="seq sound page: drum and acid parameters">
+</p>
+
+From [issue #5](https://github.com/numbpill3d/cardputer-adv-diviner/issues/5):
+
+- **sound page** (`p`) — tune, decay and punch for the kick; tune, decay and body tone
+  for the snare; tune, closed and open decay for the hat; waveform (saw/square),
+  cutoff, resonance, envelope amount, filter and amp decay for the acid. Saved with the song.
+- **acid on the top row** — `5`/`6` envelope, `7`/`8` decay, `9`/`0` cutoff, `-`/`=`
+  resonance, live while it plays. **`i` tilt**: roll the Cardputer to sweep the
+  cutoff and pitch it to push the resonance.
+- **`1`–`4` mute** kick, snare, hat and acid across every pattern; **`<`/`>`** shift the
+  current row one step, wrapping.
+- **No navigation click** in SEQ.
+- **MIDI clock in** — 24 ppqn clock with start/stop/continue, from an
+  [M5 Unit MIDI](https://docs.m5stack.com/en/unit/Unit_MIDI) on the Grove port (31250 baud,
+  should work in SEPARATE mode — untested so far, reports welcome; pick G1 or G2 on the sound page) or as raw bytes over USB serial
+  with `tools/midi_clock.py` (`--bpm 128`, or `--bridge` to forward a DAW's clock
+  through `mido`). SEQ follows while clock arrives, shows `EXT` and the tempo, and
+  falls back to its own tempo half a second after the clock stops. Set *sync* to
+  *internal* to ignore it.
+
+Feature requests welcome — this round came straight from an issue.
+
 ## New in November 2026
 
 <p align="center">
@@ -49,28 +77,7 @@ blood-and-ember aesthetic, with a hand-rasterised Daedric glyph font.
 - **visions** — WIRED folded in: nine visions in one rite, all of them playable now, and a few secrets.
 - Fixes: Wi-Fi scanners no longer stall while an old network is being rejoined;
   rites free their memory on exit; menu letter keys no longer open rites.
-  The app is now about 1.66 MB — see [Installing](#installing-on-the-cardputer).
-
-### SEQ, December 2026
-
-From [issue #5](https://github.com/numbpill3d/cardputer-adv-diviner/issues/5):
-
-- **sound page** (`p`) — tune, decay and punch for the kick; tune, decay and body tone
-  for the snare; tune, closed and open decay for the hat; waveform (saw/square),
-  cutoff, resonance, envelope amount, filter and amp decay for the acid. Saved with the song.
-- **acid on the top row** — `5`/`6` envelope, `7`/`8` decay, `9`/`0` cutoff, `-`/`=`
-  resonance, live while it plays. **`i` tilt**: roll the Cardputer to sweep the
-  cutoff and pitch it to push the resonance.
-- **`1`–`4` mute** kick, snare, hat and acid across every pattern; **`<`/`>`** shift the
-  current row one step, wrapping.
-- **No navigation click** in SEQ.
-- **MIDI clock in** — 24 ppqn clock with start/stop/continue, from an
-  [M5 Unit MIDI](https://docs.m5stack.com/en/unit/Unit_MIDI) on the Grove port (31250 baud,
-  should work in SEPARATE mode — untested so far, reports welcome; pick G1 or G2 on the sound page) or as raw bytes over USB serial
-  with `tools/midi_clock.py` (`--bpm 128`, or `--bridge` to forward a DAW's clock
-  through `mido`). SEQ follows while clock arrives, shows `EXT` and the tempo, and
-  falls back to its own tempo half a second after the clock stops. Set *sync* to
-  *internal* to ignore it.
+  The app was about 1.66 MB then (1.70 MB now) — see [Installing](#installing-on-the-cardputer).
 
 ---
 
@@ -172,7 +179,7 @@ Back up first: `esptool read-flash 0 0x800000 backup.bin`.
   your saved networks and patterns survive.
 - **Under the Launcher:** copy `firmware.bin` to the SD card and install it from
   the Launcher, or push it over its USB serial installer, so the Launcher sizes
-  the partition. The app is now ~1.66 MB, larger than the old 1600 KB slot:
+  the partition. The app is now ~1.70 MB, larger than the old 1600 KB slot:
   don't write it over an existing Launcher slot by offset.
 
 ## Development
