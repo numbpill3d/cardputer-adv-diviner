@@ -45,6 +45,10 @@ void setOverlayAudio(AudioFn fn); // mixed on top of the main voice (UI sfx)
 void setVolume(uint8_t v); // 0..255
 uint8_t volume();
 
+// Accelerometer in g (device flat: z ~ +1). false when there is no IMU; the
+// desktop sim returns a slow figure-eight so tilt controls still move.
+bool accel(float &x, float &y, float &z);
+
 int batteryPercent(); // -1 if unknown
 uint32_t heapFree();    // bytes free / largest allocatable block (0 on the desktop)
 uint32_t heapLargest();
