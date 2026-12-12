@@ -102,6 +102,7 @@ struct State {
     int sel = 0;            // sound page cursor
     bool tilt = false;
     volatile float tiltCut = 1.f, tiltRes = 0.f;
+    float tilt0x = 0, tilt0y = 0; bool tiltZero = false; // pose when tilt was switched on
     float hatShortK = 0, hatOpenK = 0, acidAmpK = 0;
 
     // scheduler: gridNext is when the next step falls before swing
@@ -225,11 +226,13 @@ void midiIn(uint8_t b) {
         midiReset();
         s.playing = true;
         s.gridNext = 1e18; // hold until the first clock lands
+        s.lastTick = now;  // ...or give up after half a second
         break;
     case 0xFB: // continue: from where we stopped
         midiReset();
         s.playing = true;
         s.gridNext = 1e18;
+        s.lastTick = now;
         break;
     case 0xFC: s.playing = false; break;
     case 0xF8: {
@@ -245,7 +248,11 @@ void midiIn(uint8_t b) {
         if (s.ticks % 6 == 0) { // a 16th boundary
             uint32_t k = s.ticks / 6; // this boundary belongs to step k
             // stopped, or lost more than a step (clock ran while we were idle): re-anchor
-            if (!s.playing || s.stepsFired + 1 < k) s.stepsFired = k;
+            if (!s.playing) s.stepsFired = k;
+            else if (s.stepsFired + 1 < k) { // skip the steps we missed so the bar lines up
+                s.step = (s.step + (int)(k - s.stepsFired)) % STEPS;
+                s.stepsFired = k;
+            }
             if (s.stepsFired <= k) s.gridNext = (double)now; // behind (or first): play it now
             else s.gridNext += ((double)now - s.firedGrid) * 0.1; // ahead: nudge the phase
         }
@@ -261,7 +268,7 @@ void render(int16_t *out, int n) {
     uint8_t mb;
     for (int guard = 0; guard < 64 && midiByte(mb); ++guard)
         if (mb >= 0xF8 || mb == 0xFA || mb == 0xFB || mb == 0xFC) midiIn(mb);
-    if (s.ext && s.sampleClock - s.lastTick > (uint64_t)hal::RATE / 2) {
+    if ((s.ext || s.gridNext > 1e17) && s.sampleClock - s.lastTick > (uint64_t)hal::RATE / 2) {
         s.ext = false; // clock went away: carry on alone from here
         if (s.gridNext > 1e17) s.gridNext = (double)s.sampleClock;
     }
@@ -448,6 +455,7 @@ bool sharedKey(char c) {
     case '=': nudge(A_RES, +1); return true;
     case 'i':
         s.tilt = !s.tilt;
+        s.tiltZero = s.tilt; // bend from wherever the device is held now
         if (!s.tilt) s.tiltCut = 1.f, s.tiltRes = 0.f;
         return true;
     case 'p': s.soundPage = !s.soundPage; return true;
@@ -538,9 +546,10 @@ void readTilt() {
     float x, y, z;
     if (!s.tilt || !hal::accel(x, y, z)) return;
     // roll opens/closes the filter over ~3 octaves, pitch pushes resonance
+    if (s.tiltZero) s.tilt0x = x, s.tilt0y = y, s.tiltZero = false;
     auto cl = [](float v) { return v < -1.f ? -1.f : v > 1.f ? 1.f : v; };
-    s.tiltCut = exp2f(cl(x) * 1.6f + 0.4f);
-    s.tiltRes = cl(y) * 0.25f;
+    s.tiltCut = exp2f(cl(x - s.tilt0x) * 1.6f);
+    s.tiltRes = cl(y - s.tilt0y) * 0.25f;
 }
 
 void drawSound(uint32_t now) {

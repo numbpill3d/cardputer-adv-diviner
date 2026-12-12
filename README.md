@@ -65,8 +65,8 @@ From [issue #5](https://github.com/numbpill3d/cardputer-adv-diviner/issues/5):
   current row one step, wrapping.
 - **No navigation click** in SEQ.
 - **MIDI clock in** — 24 ppqn clock with start/stop/continue, from an
-  [M5 Unit MIDI](https://docs.m5stack.com/en/unit/Unit_MIDI) on the Grove port (SEPARATE
-  mode, 31250 baud; pick G1 or G2 on the sound page) or as raw bytes over USB serial
+  [M5 Unit MIDI](https://docs.m5stack.com/en/unit/Unit_MIDI) on the Grove port (31250 baud,
+  should work in SEPARATE mode — untested so far, reports welcome; pick G1 or G2 on the sound page) or as raw bytes over USB serial
   with `tools/midi_clock.py` (`--bpm 128`, or `--bridge` to forward a DAW's clock
   through `mido`). SEQ follows while clock arrives, shows `EXT` and the tempo, and
   falls back to its own tempo half a second after the clock stops. Set *sync* to
