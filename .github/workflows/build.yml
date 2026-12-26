@@ -1,0 +1,26 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install platformio
+      - run: pio run -e cardputer
+      # app image: flash at 0x10000 on a standalone install, or install through the Launcher
+      - run: cp .pio/build/cardputer/firmware.bin daedric-grimoire.bin && ls -l daedric-grimoire.bin && sha256sum daedric-grimoire.bin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: daedric-grimoire
+          path: daedric-grimoire.bin

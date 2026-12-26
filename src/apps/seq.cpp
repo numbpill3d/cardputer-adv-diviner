@@ -14,7 +14,8 @@
 // MIDI clock in (24 ppqn, start/stop/continue) from the Grove port at
 // 31250 baud (M5 Unit MIDI in SEPARATE mode) or as raw bytes over the USB
 // serial port (tools/midi_clock.py). While clock arrives SEQ follows it;
-// half a second without clock and it runs on its own tempo again.
+// half a second without clock and it runs on its own tempo again. "lead" on
+// the sound page plays that many ms ahead of the clock to hide audio latency.
 #include "../dsp.h"
 #include "../rite.h"
 #include "../theme.h"
@@ -49,7 +50,7 @@ enum {
     S_TUNE, S_DECAY, S_TONE,
     H_TUNE, H_DECAY, H_OPEN,
     A_WAVE, A_CUT, A_RES, A_ENV, A_FDEC, A_ADEC,
-    M_SYNC, M_PIN,
+    M_SYNC, M_PIN, M_LEAD, // append only: saved sounds are read back by position
     NPARAM
 };
 struct Param {
@@ -74,6 +75,7 @@ const Param PARAMS[NPARAM] = {
     {"acid", "a.dec", 0.05f, 1.5f, 0.05f, 0.3f},
     {"midi", "sync", 0.f, 1.f, 1.f, 0.f},
     {"midi", "rx", 1.f, 2.f, 1.f, 1.f},
+    {"midi", "lead", 0.f, 30.f, 1.f, 12.f}, // ms to play ahead of the clock
 };
 
 static constexpr int NPAT = 4;
@@ -280,7 +282,10 @@ void render(int16_t *out, int n) {
             // boundaries received = (ticks-1)/6 + 1; the step about to play
             // (index stepsFired) may be at most one past them
             bool gate = !s.ext || (s.ticks > 0 && s.stepsFired <= (s.ticks - 1) / 6 + 1);
-            if (gate && (double)s.sampleClock >= s.gridNext + (next & 1 ? len * s.swing : 0)) {
+            // on clock, start each step early by the lead so that it leaves the
+            // speaker with the master instead of a couple of audio buffers late
+            double lead = s.ext && s.extLen > 0 ? s.p[M_LEAD] * hal::RATE / 1000.0 : 0;
+            if (gate && (double)s.sampleClock >= s.gridNext + (next & 1 ? len * s.swing : 0) - lead) {
                 s.step = next;
                 if (next == 0 && s.song) s.cur = (s.cur + 1) % NPAT; // chain to next pattern
                 Bank &B = s.bank[s.cur];
@@ -407,7 +412,9 @@ void loadSong() {
         S->swing = pr.getInt("swing", (int)(S->swing * 1000)) / 1000.f;
         S->bassRoot = pr.getInt("root", S->bassRoot);
     }
-    if (pr.getBytesLength("snd") == sizeof(S->p)) pr.getBytes("snd", S->p, sizeof(S->p));
+    // older builds saved fewer parameters; the ones they lack keep their defaults
+    size_t snd = pr.getBytesLength("snd");
+    if (snd > 0 && snd <= sizeof(S->p) && snd % sizeof(float) == 0) pr.getBytes("snd", S->p, snd);
     pr.end();
 }
 #else
@@ -566,6 +573,7 @@ void drawSound(uint32_t now) {
         if (i == A_WAVE) snprintf(b, sizeof b, "%s", v > 0.5f ? "square" : "saw");
         else if (i == M_SYNC) snprintf(b, sizeof b, "%s", v > 0.5f ? "internal" : (s.ext ? "ext" : "auto"));
         else if (i == M_PIN) snprintf(b, sizeof b, "grove G%d", (int)v);
+        else if (i == M_LEAD) snprintf(b, sizeof b, "%d ms", (int)v);
         else if (P.hi >= 100.f) snprintf(b, sizeof b, "%d", (int)v);
         else snprintf(b, sizeof b, P.step < 0.01f ? "%.3f" : "%.2f", v);
         bool first = i == 0 || strcmp(PARAMS[i - 1].track, P.track) != 0 || row == 0;
@@ -575,6 +583,12 @@ void drawSound(uint32_t now) {
         text(b, x + 66, y, on ? C_BONE : (fabsf(v - P.def) > 1e-4f ? C_RUST : C_DIM));
     }
     footer(now / 3500 % 2 ? "enter:hear del:reset p:grid" : ";.:pick ,/:adjust 1-4:mute");
+}
+
+// which of the two mutes is holding a row: m (this pattern) or 1-4 (all patterns)
+const char *muteLabel(int t) {
+    bool pat = S->bank[S->cur].mute[t], live = S->live[t];
+    return pat && live ? "mute m+1-4" : pat ? "mute (m)" : live ? "mute (1-4)" : "";
 }
 
 void draw(uint32_t now) {
@@ -641,9 +655,11 @@ void draw(uint32_t now) {
     if (s.cy == ACID) {
         static const char *NN[] = {"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"};
         int nn = s.bassRoot + cell.note;
-        snprintf(b, sizeof b, "%s%d %s%s", NN[nn % 12], nn / 12 - 1, cell.accent ? "acc " : "", cell.slide ? "sld" : "");
+        const char *mu = muteLabel(ACID);
+        if (*mu) snprintf(b, sizeof b, "%s%d %s", NN[nn % 12], nn / 12 - 1, mu);
+        else snprintf(b, sizeof b, "%s%d %s%s", NN[nn % 12], nn / 12 - 1, cell.accent ? "acc " : "", cell.slide ? "sld" : "");
     } else {
-        snprintf(b, sizeof b, "e%d %s%s", s.bank[s.cur].euclid[s.cy], cell.accent ? "acc " : "", (s.bank[s.cur].mute[s.cy] || s.live[s.cy]) ? "muted" : "");
+        snprintf(b, sizeof b, "e%d %s%s", s.bank[s.cur].euclid[s.cy], cell.accent ? "acc " : "", muteLabel(s.cy));
     }
     text(b, 136, 112, C_DIM);
     footer(now / 3500 % 2 ? "p:sound 1-4:mute <>:shift i:tilt" : "tab:pat y:copy g:song r:roll q:fill");
