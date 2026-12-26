@@ -42,11 +42,15 @@ From [issue #5](https://github.com/numbpill3d/cardputer-adv-diviner/issues/5):
 - **No navigation click** in SEQ.
 - **MIDI clock in** — 24 ppqn clock with start/stop/continue, from an
   [M5 Unit MIDI](https://docs.m5stack.com/en/unit/Unit_MIDI) on the Grove port (31250 baud,
-  should work in SEPARATE mode — untested so far, reports welcome; pick G1 or G2 on the sound page) or as raw bytes over USB serial
+  SEPARATE mode; it transmits to the Cardputer on **G1**, so leave *rx* on `grove G1` — confirmed
+  working in [issue #9](https://github.com/numbpill3d/cardputer-adv-diviner/issues/9)) or as raw bytes over USB serial
   with `tools/midi_clock.py` (`--bpm 128`, or `--bridge` to forward a DAW's clock
   through `mido`). SEQ follows while clock arrives, shows `EXT` and the tempo, and
   falls back to its own tempo half a second after the clock stops. Set *sync* to
-  *internal* to ignore it.
+  *internal* to ignore it. If SEQ sounds late or early against the master, adjust **lead**
+  (0–30 ms, default 12) on the sound page.
+- **two mutes** — `m` mutes a row in the current pattern and is saved with it; `1`–`4` mute a
+  track in every pattern. The status line says which one is holding a row: `mute (m)` or `mute (1-4)`.
 
 Feature requests welcome — this round came straight from an issue.
 
