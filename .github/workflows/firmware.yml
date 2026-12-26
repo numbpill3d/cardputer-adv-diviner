@@ -20,3 +20,8 @@ jobs:
         run: python -m pip install --disable-pip-version-check platformio==6.2.0
       - name: Build Cardputer firmware
         run: pio run -e cardputer
+      # app-only image: install through the Launcher, or flash at 0x10000 on a standalone install
+      - uses: actions/upload-artifact@v4
+        with:
+          name: daedric-grimoire-app
+          path: .pio/build/cardputer/firmware.bin
